@@ -3,7 +3,7 @@
     padding: 0;
     box-sizing: border-box;
     user-select: none;
-    font-family: 'Roboto', sans-serif;
+    font-family: 'Poppins', sans-serif;
 }
 
 html,
@@ -12,13 +12,50 @@ body {
     width: 100%;
 }
 
-.INNERCOLOR{
+html {
+    scroll-behavior: smooth;
+}
+
+/* Display type: tighter tracking so the two 72px scales sit as one system */
+.Page1 .CENTER p:not(:first-of-type),
+.Page2 .text-7xl {
+    letter-spacing: -0.02em;
+}
+
+/* Header links: hover + visible keyboard focus */
+nav a {
+    transition: opacity 0.2s linear, background-color 0.2s linear;
+}
+
+nav a:hover {
+    opacity: 0.6;
+}
+
+nav a:focus-visible {
+    outline: 2px solid #B9E901;
+    outline-offset: 4px;
+}
+
+nav a.NavCTA:hover,
+nav a.NavCTA:focus-visible {
+    opacity: 1;
+    background-color: #B9E901;
+    color: #000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+.INNERCOLOR {
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
 }
 
-.INNER_ROTATE{
+.INNER_ROTATE {
     object-fit: cover;
     transform-origin: center;
     animation: Inner_Rotator 2s linear infinite;
@@ -29,17 +66,20 @@ body {
         transform: rotate(0deg);
         scale: 0.8;
     }
+
     50% {
         transform: rotate(180deg);
         scale: 1;
     }
+
     100% {
         transform: rotate(360deg);
         scale: 0.8;
     }
-    
+
 }
-.IMAGE1{
+
+.IMAGE1 {
     position: absolute;
     width: 15vw;
     height: 14vw;
@@ -50,7 +90,7 @@ body {
     background-position: center;
 }
 
-.RIGHT_IMAGE{
+.RIGHT_IMAGE {
     rotate: 7deg;
     width: 15vw;
     height: 14vw;
@@ -61,7 +101,7 @@ body {
     background-position: 0 80%;
 }
 
-.scrollDown{
+.scrollDown {
     animation: scrollDown 0.8s linear infinite alternate;
 }
 
@@ -69,17 +109,18 @@ body {
     0% {
         transform: translateY(0);
     }
+
     100% {
         transform: translateY(8px);
     }
-    
+
 }
 
-.Animate{
+.Animate {
     transition: all linear .3s;
 }
 
-.MarqueeContainer{
+.MarqueeContainer {
     animation: MarqueeContainer 20s linear infinite;
 }
 
@@ -87,8 +128,308 @@ body {
     0% {
         transform: translateX(0);
     }
+
     100% {
         transform: translateX(-100%);
     }
-    
+
+}
+
+/*
+    ===================== RESPONSIVE =====================
+    Everything below only applies on narrower screens; the
+    desktop layout (>= 1280px) is left exactly as it was.
+*/
+
+/* Small laptops / tablets: headline is sized in vw instead of a
+   fixed 4.5rem so it never spills out of its column. */
+@media (max-width: 1279px) {
+
+    .Page1 .CENTER p:not(:first-of-type),
+    .Page2 .text-7xl {
+        font-size: clamp(1.9rem, 5.4vw, 4.5rem);
+        line-height: 1.15;
+    }
+
+    .Page1 .CENTER {
+        gap: 0.5rem;
+    }
+
+    .Page1 .CENTER p {
+        height: auto;
+    }
+
+    .Page1 .LEFT {
+        width: 20%;
+    }
+
+    .Page1 .CENTER {
+        width: 62%;
+    }
+}
+
+/* Tablets: the nav used 27% gaps and fixed percentage boxes, which
+   made the links overflow their boxes and overlap each other. */
+@media (max-width: 1024px) {
+    nav.Navbar {
+        gap: 6%;
+    }
+
+    nav.Navbar .CENTER,
+    nav.Navbar .RIGHT {
+        width: auto;
+        gap: 1.25rem;
+    }
+
+    .Page2 .HoverAnimation p {
+        font-size: 1.75rem;
+    }
+
+    /* Marquee: below ~1200px a 12.5% cell is narrower than "REGISTER NOW",
+       so the strip overflowed its 100vw box and the two copies overlapped.
+       Let each strip size to its cells; they stay identical, so the -100%
+       loop is still seamless. */
+    div.MarqueeContainer {
+        width: max-content;
+        flex-shrink: 0;
+    }
+
+    .MarqueeContainer p {
+        width: auto;
+        flex: 0 0 auto;
+        padding: 0 0.9rem;
+    }
+}
+
+/* Phones: fixed vh sections and 3-column rows no longer fit, so the
+   page stacks and every section grows with its content. */
+@media (max-width: 768px) {
+
+    /* ---------- Nav ---------- */
+    nav.Navbar {
+        flex-direction: column;
+        align-items: center;
+        height: auto;
+        gap: 0.75rem;
+        padding: 0.85rem 1rem;
+    }
+
+    nav.Navbar .CENTER,
+    nav.Navbar .RIGHT {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    nav.Navbar a {
+        font-size: 0.9rem;
+    }
+
+    /* ---------- Page 1 ---------- */
+    div.Page1 {
+        flex-direction: column;
+        justify-content: flex-start;
+        height: auto;
+        padding: 1rem 1.25rem 2rem;
+        gap: 1.5rem;
+    }
+
+    .Page1 .LEFT,
+    .Page1 .CENTER,
+    .Page1 .RIGHT {
+        width: 100%;
+        height: auto;
+    }
+
+    .Page1 .LEFT {
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0;
+    }
+
+    .Page1 .LEFT>div:first-child {
+        width: 100%;
+        height: auto;
+    }
+
+    .Page1 .LEFT .UPPER {
+        height: auto;
+        justify-content: center;
+        margin-bottom: 0.75rem;
+    }
+
+    .Page1 .LEFT .LOWER {
+        height: auto;
+        padding: 0;
+        font-size: 0.95rem;
+    }
+
+    /* Decorative photo blobs would sit on top of the stacked text */
+    .Page1 .IMAGE1,
+    .Page1 .RIGHT_IMAGE {
+        display: none;
+    }
+
+    .Page1 .CENTER {
+        padding: 0;
+        text-align: center;
+    }
+
+    .Page1 .CENTER p {
+        height: auto;
+        line-height: 1.15;
+    }
+
+    .Page1 .CENTER p:first-of-type {
+        font-size: 0.95rem;
+    }
+
+    /* Same specificity as the 1279px clamp above, so it wins on order */
+    .Page1 .CENTER p:not(:first-of-type) {
+        font-size: clamp(1.4rem, 7.5vw, 2.25rem);
+    }
+
+    span.RotatorBadge {
+        height: 7vh;
+        width: 7vh;
+        margin: 0 0.4rem;
+    }
+
+    .Page1 .scrollDown {
+        position: static;
+        margin-top: 1rem;
+        font-size: 0.95rem;
+    }
+
+    .Page1 .RIGHT {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 0;
+        gap: 0.5rem;
+    }
+
+    .Page1 .RIGHT>span {
+        height: auto;
+        transform: none;
+        padding: 0.25rem 0.75rem;
+        font-size: 0.85rem;
+    }
+
+    /* ---------- Page 2 ---------- */
+    div.Page2 {
+        height: auto;
+        /* room at the bottom for the two crossed strips */
+        padding-bottom: 22vh;
+    }
+
+    div.ServicesList {
+        height: auto;
+    }
+
+    .Page2 .HoverAnimation {
+        height: auto;
+        padding: 0.9rem 0;
+        gap: 0.75rem;
+    }
+
+    .Page2 .HoverAnimation p {
+        width: auto;
+        font-size: 1.15rem;
+    }
+
+    .Page2 .HoverAnimation p:first-child {
+        width: 2rem;
+        flex: 0 0 auto;
+    }
+
+    .Page2 .HoverAnimation p:nth-child(2) {
+        flex: 1 1 auto;
+    }
+
+    .Page2 .HoverAnimation>div:first-of-type {
+        height: 2.5rem;
+        width: 2.5rem;
+        flex: 0 0 auto;
+    }
+
+    .Page2 .HoverAnimation i {
+        font-size: 1.15rem;
+    }
+
+    .Page2 .mDivOne,
+    .Page2 .mDivTwo {
+        height: 9vh;
+        /* 6vh keeps the rotated corners inside the clipped section */
+        bottom: 6vh;
+    }
+
+    .Page2 .mDivOne p,
+    .Page2 .mDivTwo p {
+        font-size: 0.8rem;
+    }
+
+    /* ---------- Marquee ---------- */
+    .MarqueeContainer p {
+        padding: 0 0.75rem;
+        font-size: 0.85rem;
+    }
+
+    /* ---------- About ---------- */
+    div.AboutUs {
+        height: auto;
+        flex-direction: column;
+        gap: 1rem;
+        padding: 2rem 1.25rem;
+    }
+
+    .AboutUs>div {
+        width: 100%;
+        height: auto;
+        padding: 0;
+    }
+
+    .AboutUs p {
+        font-size: 1rem;
+    }
+
+    /* ---------- Footer ---------- */
+    /* footer.SiteFooter, not `footer`, so it outranks Tailwind's h-[35vh] */
+    footer.SiteFooter {
+        height: auto;
+    }
+
+    footer .UPPER {
+        height: auto;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 1rem 0.5rem;
+        padding: 1.5rem 1.25rem;
+    }
+
+    footer .UPPER>p,
+    footer .UPPER>div {
+        width: 46%;
+        height: auto;
+        padding: 0;
+    }
+
+    footer .UPPER p {
+        font-size: 0.9rem;
+    }
+
+    footer .LOWER {
+        height: auto;
+        flex-wrap: wrap;
+        padding: 1.25rem 0;
+    }
+
+    footer .BOTTOM {
+        height: auto;
+        padding: 0 0 1.5rem;
+        font-size: 0.85rem;
+        text-align: center;
+    }
 }

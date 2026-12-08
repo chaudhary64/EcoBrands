@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400&display=swap" rel="stylesheet">
     <link rel="shortcut icon" href="Favicon/android-chrome-512x512.png" type="image/x-icon">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
@@ -15,25 +15,25 @@
 </head>
 
 <body>
-    <nav class="w-full h-[8vh] px-[2%] flex justify-end items-center gap-[27%]">
+    <nav class="Navbar w-full h-[8vh] px-[3%] flex justify-end items-center gap-[27%]">
         <div class="CENTER w-[22%] h-full flex justify-center items-center gap-[10%]">
-            <p class="text-base">Home</p>
-            <p class="text-base">Services</p>
-            <p class="text-base">Clients</p>
-            <p class="text-base">About</p>
+            <a class="text-base" href="#home">Home</a>
+            <a class="text-base" href="#services">Services</a>
+            <a class="text-base" href="#services">Clients</a>
+            <a class="text-base" href="#about">About</a>
         </div>
         <div class="RIGHT w-[15%] h-full flex justify-center items-center gap-[10%]">
-            <p class="text-base">FAQ</p>
-            <p class="text-base p-[4%] border-2 border-[#C4EC28] rounded-full">Get Started</p>
+            <a class="text-base" href="#contact">FAQ</a>
+            <a class="NavCTA inline-flex items-center rounded-full border-2 border-[#B9E901] px-4 py-1.5 text-base" href="#contact">Get Started</a>
         </div>
     </nav>
-    <div class="Page1 w-full h-[92vh] flex justify-center items-center gap-[0.5%]">
+    <div id="home" class="Page1 w-full h-[92vh] px-[3%] flex justify-center items-center gap-[0.5%]">
         <div class="LEFT h-full w-[18%] flex items-end py-[2%] relative">
             <div class="h-[32%] w-full">
                 <div class="UPPER h-[40%] w-full flex items-center">
                     <div
                         class="PROFILE_CONTAINER h-[10vh] w-[10vh] rounded-full border border-[#B9E901] overflow-hidden">
-                        <img class="h-full w-full objcet-cover" src="Assets/profile_pic.png" alt="">
+                        <img class="h-full w-full object-cover" src="Assets/profile_pic.png" alt="">
                     </div>
                 </div>
                 <div class="LOWER h-[60%] w-full py-1">
@@ -49,15 +49,15 @@
             <p class="w-full h-[10%] flex justify-center items-center text-lg">Creating Experience that Inspire</p>
             <p class="w-full h-[20%] flex justify-center items-center text-7xl">Discover Eco-friendly</p>
             <p class="w-full h-[20%] flex justify-center items-center text-7xl relative">Brand<span
-                    class="h-[12vh] w-[12vh] mx-3 border-2 border-[#7EAE47] rounded-full relative">
+                    class="RotatorBadge h-[12vh] w-[12vh] mx-3 border-2 border-[#B9E901] rounded-full relative">
                     <span class="INNERCOLOR h-[90%] w-[90%] rounded-full bg-[#5F20EA] absolute"><img
                             class="INNER_ROTATE" src="Assets/rotate.png" alt=""></span>
                 </span> with Our</p>
             <p class="w-full h-[20%] flex justify-center items-center text-7xl"><span
-                    class="h-fit w-fit m-2 flex justify-center items-center p-2 rounded-lg rotate-[5deg] bg-[#B9E801]">Creative</span>Magic
+                    class="h-fit w-fit m-2 flex justify-center items-center p-2 rounded-lg rotate-[5deg] bg-[#B9E901]">Creative</span>Magic
             </p>
             <span class="scrollDown absolute bottom-[6.5%] text-lg">Scroll Down <i
-                    class="ri-arrow-down-circle-fill text-blue-700 text-lg"></i></span>
+                    class="ri-arrow-down-circle-fill text-blue-600 text-lg"></i></span>
         </div>
         <div class="RIGHT h-full w-[15%] flex flex-col items-center gap-[2%] relative">
             <span
@@ -70,7 +70,7 @@
             </div>
         </div>
     </div>
-    <div class="Page2 border-2 border-black h-[150vh] w-full bg-black relative overflow-hidden">
+    <div id="services" class="Page2 h-[150vh] w-full bg-black relative overflow-hidden">
         <!-- Upper part containing two circles and Text -->
         <div class="w-full h-[5.2%] flex items-center gap-[0.5%] px-[3%]"><span
                 class="w-[4vh] h-[4vh] bg-[#FFFFFF] rounded-full"></span><span
@@ -78,7 +78,7 @@
             <p class="ml-[1%] text-[#BBBDBD] text-lg">Our Services</p>
         </div>
         <!-- Text Containing Div-->
-        <div class="mt-[2%] px-[3%] border-2 border-black">
+        <div class="mt-[2%] px-[3%]">
             <p class="text-[#BBBDBD] text-7xl">Find out more about</p>
             <p class="text-[#BBBDBD] text-7xl">our EcoBrands</p>
             <p class="mt-[1.5%] text-[#BBBDBD] text-base">Whether you need a full Eco Brand team or specialized
@@ -86,12 +86,12 @@
                 Integris can help</p>
         </div>
         <!-- Covering Effect div -->
-        <div class="h-[30%] px-[3%] mt-[2%] border-2 border-black">
+        <div class="ServicesList h-[30%] px-[3%] mt-[2%]">
             <div
                 class="HoverAnimation h-[25%] border-b-2 border-[#222222] flex items-center gap-[0.5%] relative overflow-hidden z-[99]">
                 <p class="w-[15%] text-[#BBBDBD] text-4xl">01</p>
                 <p class="w-[60%] text-[#BBBDBD] text-4xl">Market Research</p>
-                <div class="h-[7vh] w-[7vh] bg-[#D7DBDB] rounded-full flex justify-center items-center"><i
+                <div class="h-[7vh] w-[7vh] bg-[#E4E7E4] rounded-full flex justify-center items-center"><i
                         class="ri-arrow-right-fill text-3xl"></i></div>
                 <!-- Covering Div -->
                 <div class="Animate h-full w-full bg-blue-600 absolute top-[100%] z-[-1]"></div>
@@ -100,7 +100,7 @@
                 class="HoverAnimation h-[25%] border-b-2 border-[#222222] flex items-center gap-[0.5%] relative overflow-hidden z-[99]">
                 <p class="text-[#BBBDBD] w-[15%] text-4xl">02</p>
                 <p class="text-[#BBBDBD] w-[60%] text-4xl">Ads Production</p>
-                <div class="h-[7vh] w-[7vh] bg-[#D7DBDB] rounded-full flex justify-center items-center"><i
+                <div class="h-[7vh] w-[7vh] bg-[#E4E7E4] rounded-full flex justify-center items-center"><i
                         class="ri-arrow-right-fill text-3xl"></i></div>
                 <!-- Covering Div -->
                 <div class="Animate h-full w-full bg-blue-600 absolute top-[100%] z-[-1]"></div>
@@ -109,7 +109,7 @@
                 class="HoverAnimation h-[25%] border-b-2 border-[#222222] flex items-center gap-[0.5%] relative overflow-hidden z-[99]">
                 <p class="text-[#BBBDBD] w-[15%] text-4xl">03</p>
                 <p class="text-[#BBBDBD] w-[60%] text-4xl">Branding Strategies</p>
-                <div class="h-[7vh] w-[7vh] bg-[#D7DBDB] rounded-full flex justify-center items-center"><i
+                <div class="h-[7vh] w-[7vh] bg-[#E4E7E4] rounded-full flex justify-center items-center"><i
                         class="ri-arrow-right-fill text-3xl"></i></div>
                 <!-- Covering Div -->
                 <div class="Animate h-full w-full bg-blue-600 absolute top-[100%] z-[-1]"></div>
@@ -118,7 +118,7 @@
                 class="HoverAnimation h-[25%] border-b-2 border-[#222222] flex items-center gap-[0.5%] relative overflow-hidden z-[99]">
                 <p class="text-[#BBBDBD] w-[15%] text-4xl">04</p>
                 <p class="text-[#BBBDBD] w-[60%] text-4xl">Managed Cloud</p>
-                <div class="h-[7vh] w-[7vh] bg-[#D7DBDB] rounded-full flex justify-center items-center"><i
+                <div class="h-[7vh] w-[7vh] bg-[#E4E7E4] rounded-full flex justify-center items-center"><i
                         class="ri-arrow-right-fill text-3xl"></i></div>
                 <!-- Covering Div -->
                 <div class="Animate h-full w-full bg-blue-600 absolute top-[100%] z-[-1]"></div>
@@ -135,7 +135,7 @@
             <p class="h-full w-[16.66%] flex justify-center items-center text-4xl">CREATE</p>
         </div>
         <div
-            class="mDivTwo h-[15vh] w-[120vw] bg-[#ABD709] absolute z-[9999] left-1/2 -translate-x-1/2 bottom-[20%] flex rotate-[8deg]">
+            class="mDivTwo h-[15vh] w-[120vw] bg-[#B9E901] absolute z-[9999] left-1/2 -translate-x-1/2 bottom-[20%] flex rotate-[8deg]">
             <p class="h-full w-[16.66%] flex justify-center items-center text-4xl">2D/3D</p>
             <p class="h-full w-[16.66%] flex justify-center items-center text-4xl">DESIGN</p>
             <p class="h-full w-[16.66%] flex justify-center items-center text-4xl">TEAMS</p>
@@ -170,19 +170,19 @@
         </div>
     </div>
     <!-- About Us -->
-    <div class="h-[55vh] w-full px-[3%] bg-black flex gap-[1%]">
-        <div class="h-full w-[35%] px-[5%] py-[5%] text-lg">
-            <p class="text-[#BBBDBD]">we create webpages by todays standards</p>
+    <div id="about" class="AboutUs h-[55vh] w-full px-[3%] bg-black flex gap-[1%]">
+        <div class="h-full w-[35%] py-[5%] text-lg">
+            <p class="text-[#BBBDBD]">We create webpages by today's standards</p>
         </div>
         <div class="h-full w-[65%] py-[5%] flex flex-col gap-[5%]">
-            <p class="text-lg text-[#BBBDBD]">Creating webpages by today's standards involves prioritizing
+            <p class="text-base text-[#BBBDBD]">Creating webpages by today's standards involves prioritizing
                 responsiveness, accessibility, and
                 performance. This ensures optimal user experience across various devices and screen sizes. Modern web
                 development relies on technologies like HTML5, CSS3, and JavaScript frameworks.</p>
-            <p class="text-lg text-[#BBBDBD]">With responsive design techniques, content seamlessly adapts to different
+            <p class="text-base text-[#BBBDBD]">With responsive design techniques, content seamlessly adapts to different
                 viewport sizes. By employing
                 these practices, developers craft engaging and user-friendly websites for today's digital landscape.</p>
-            <p class="text-lg text-[#BBBDBD]">Utilizing a diverse range of technologies and frameworks, front-end
+            <p class="text-base text-[#BBBDBD]">Utilizing a diverse range of technologies and frameworks, front-end
                 development focuses on crafting
                 engaging user interfaces. Back-end technologies handle server-side logic and data management, ensuring
                 smooth functionality. By embracing these modern approaches, developers create webpages that meet current
@@ -191,43 +191,43 @@
         </div>
     </div>
     <!-- Footer -->
-    <footer class="h-[35vh] w-full bg-black">
+    <footer id="contact" class="SiteFooter h-[35vh] w-full bg-black">
         <div class="UPPER h-[60%] w-full border-b-2 border-[#222222] px-[3%] flex items-center">
-            <p class="h-full w-[18.8%] py-[2%] flex justify-center items-center text-[#BED1D1]">EcoBrands</p>
+            <p class="h-full w-[18.8%] py-[2%] flex justify-center items-center text-[#BBBDBD]">EcoBrands</p>
             <div class="h-full w-[18.8%] py-[2%] flex flex-col justify-center items-center">
-                <p class="text-[#BED1D1]">WEEBLY THEMES</p>
-                <p class="text-[#BED1D1]">PRES SALE FAQS</p>
-                <P class="text-[#BED1D1]">SUBMIT A TICKET</P>
+                <p class="text-[#BBBDBD]">Weebly Themes</p>
+                <p class="text-[#BBBDBD]">Presale FAQs</p>
+                <p class="text-[#BBBDBD]">Submit a Ticket</p>
             </div>
             <div class="h-full w-[18.8%] py-[2%] flex flex-col justify-center items-center">
-                <p class="text-[#BED1D1]">SERVICES</p>
-                <p class="text-[#BED1D1]">THEME TWEAK</p>
+                <p class="text-[#BBBDBD]">Services</p>
+                <p class="text-[#BBBDBD]">Theme Tweak</p>
             </div>
             <div class="h-full w-[18.8%] py-[2%] flex flex-col justify-center items-center">
-                <p class="text-[#BED1D1]">Showcase</p>
-                <p class="text-[#BED1D1]">WIDGETKIT</p>
-                <p class="text-[#BED1D1]">SUPPORT</p>
+                <p class="text-[#BBBDBD]">Showcase</p>
+                <p class="text-[#BBBDBD]">Widgetkit</p>
+                <p class="text-[#BBBDBD]">Support</p>
             </div>
             <div class="h-full w-[18.8%] py-[2%] flex flex-col justify-center items-center">
-                <p class="text-[#BED1D1]">ABOUT US</p>
-                <p class="text-[#BED1D1]">CONTACT US</p>
-                <p class="text-[#BED1D1]">AFFILIATES</p>
-                <p class="text-[#BED1D1]">RESOURCES</p>
+                <p class="text-[#BBBDBD]">About Us</p>
+                <p class="text-[#BBBDBD]">Contact Us</p>
+                <p class="text-[#BBBDBD]">Affiliates</p>
+                <p class="text-[#BBBDBD]">Resources</p>
             </div>
         </div>
         <div class="LOWER h-[25%] w-full flex justify-center items-center gap-[0.5%]">
             <span class="h-[5vh] w-[5vh] rounded-full border border-white flex justify-center items-center"><i
-                    class="ri-facebook-fill text-[#D5EDED] text-lg"></i></span>
+                    class="ri-facebook-fill text-[#BBBDBD] text-lg"></i></span>
             <span class="h-[5vh] w-[5vh] rounded-full border border-white flex justify-center items-center"><i
-                    class="ri-twitter-fill text-[#D5EDED] text-lg"></i></span>
+                    class="ri-twitter-fill text-[#BBBDBD] text-lg"></i></span>
             <span class="h-[5vh] w-[5vh] rounded-full border border-white flex justify-center items-center"><i
-                    class="ri-google-fill text-[#D5EDED] text-lg"></i></span>
+                    class="ri-google-fill text-[#BBBDBD] text-lg"></i></span>
             <span class="h-[5vh] w-[5vh] rounded-full border border-white flex justify-center items-center"><i
-                    class="ri-discord-fill text-[#D5EDED] text-lg"></i></span>
+                    class="ri-discord-fill text-[#BBBDBD] text-lg"></i></span>
             <span class="h-[5vh] w-[5vh] rounded-full border border-white flex justify-center items-center"><i
-                    class="ri-linkedin-box-fill text-[#D5EDED] text-lg"></i></span>
+                    class="ri-linkedin-box-fill text-[#BBBDBD] text-lg"></i></span>
         </div>
-        <p class="BOTTOM h-[15%] w-full flex justify-center text-[#BED1D1]">@Copyright. All rights reserved</p>
+        <p class="BOTTOM h-[15%] w-full flex justify-center text-[#BBBDBD]">@Copyright. All rights reserved</p>
     </footer>
     <!-- Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"
