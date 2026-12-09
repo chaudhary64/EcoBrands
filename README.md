@@ -3,16 +3,6 @@
 A single-page marketing site for an eco brand agency. Green and black palette, Poppins type, plain
 HTML, CSS and JavaScript.
 
-## Run it
-
-There is no build step and nothing to install. Open `index.html` in a browser, or serve the folder:
-
-```sh
-py -3 -m http.server 5173 --bind 127.0.0.1
-```
-
-Then open `http://127.0.0.1:5173/index.html`.
-
 ## Files
 
 | Path | What it holds |
