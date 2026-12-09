@@ -296,7 +296,9 @@ ul {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform var(--dur-3) var(--ease-out), opacity 260ms var(--ease-out);
+    /* The fade runs a little slower than the wipe, so the photo surfaces as
+       the curtain lifts instead of arriving in the first third of it. */
+    transition: transform var(--dur-3) var(--ease-out), opacity 420ms var(--ease-out);
 }
 
 .hero-figure--left {
@@ -334,13 +336,10 @@ ul {
     animation: photo-settle 900ms var(--ease-out) backwards;
 }
 
+/* The side pieces trail the headline, so the eye reads the words first and
+   then finds the tags, the profile and the cue. */
 .hero-tags {
-    animation: rise 560ms var(--ease-out) 180ms both;
-}
-
-.hero-profile {
-    animation: rise 560ms var(--ease-out) 320ms both;
-    --rise-y: 14px;
+    animation: rise 560ms var(--ease-out) 340ms both;
 }
 
 .hero-profile {
@@ -349,6 +348,7 @@ ul {
     display: flex;
     flex-direction: column;
     gap: 0.9rem;
+    animation: rise 560ms var(--ease-out) 440ms both;
 }
 
 .avatar {
@@ -415,7 +415,7 @@ ul {
 
 .badge img {
     width: 74%;
-    animation: badge-spin 5s linear infinite;
+    animation: badge-spin 9s linear infinite;
 }
 
 @keyframes badge-spin {
@@ -445,12 +445,12 @@ ul {
 .scroll-cue i {
     color: var(--ink);
     font-size: 1.15em;
-    animation: cue-drift 1.5s var(--ease-in-out) infinite alternate;
+    animation: cue-drift 2.2s var(--ease-in-out) infinite alternate;
 }
 
 @keyframes cue-drift {
     to {
-        transform: translateY(5px);
+        transform: translateY(4px);
     }
 }
 
@@ -634,22 +634,19 @@ ul {
     display: flex;
     width: max-content;
     height: 100%;
-    animation: strip-scroll 30s linear infinite;
-}
-
-.strip--accent .strip-track {
-    animation-direction: reverse;
+    animation: strip-scroll linear infinite;
 }
 
 /* The two bands carry different words, so their tracks differ in width.
    Per-band durations keep the surface speed matched instead of one band
-   racing the other. */
+   racing the other, and the bands run against each other. */
 .strip--paper .strip-track {
     animation-duration: 48s;
 }
 
 .strip--accent .strip-track {
     animation-duration: 55s;
+    animation-direction: reverse;
 }
 
 .strip-group {
@@ -889,13 +886,9 @@ ul {
     }
 }
 
+/* One entrance for every piece of the hero text; the delays do the ordering. */
 .hero-main > * {
     animation: rise 560ms var(--ease-out) both;
-}
-
-.hero-main > .eyebrow {
-    --rise-y: 8px;
-    animation-duration: 480ms;
 }
 
 /* The headline is the lead, so it hands its entrance to the lines inside. */
@@ -904,9 +897,7 @@ ul {
 }
 
 .hero-main > .scroll-cue {
-    --rise-y: 10px;
-    animation-duration: 480ms;
-    animation-delay: 420ms;
+    animation-delay: 540ms;
 }
 
 /* One wave of three lines, each arriving a beat after the one above. */
@@ -945,8 +936,6 @@ ul {
         transform: scale(1.12);
     }
 }
-
-
 
 /* ---------------- Responsive ---------------- */
 @media (max-width: 1100px) {

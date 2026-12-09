@@ -37,7 +37,7 @@ function reveal(triggerSelector, itemSelector) {
     });
 
     if (lead.length) {
-        tl.to(lead, { y: 0, opacity: 1, duration: 0.68, ease: EASE_OUT }, 0);
+        tl.to(lead, { y: 0, opacity: 1, duration: 0.55, ease: EASE_OUT }, 0);
     }
 
     if (rest.length) {
@@ -48,7 +48,7 @@ function reveal(triggerSelector, itemSelector) {
                 opacity: 1,
                 duration: 0.55,
                 ease: EASE_OUT,
-                stagger: { amount: 0.22, ease: 'power1.in' },
+                stagger: { amount: 0.18, ease: 'power1.in' },
             },
             lead.length ? 0.09 : 0,
         );
