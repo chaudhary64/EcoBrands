@@ -287,14 +287,16 @@ ul {
 .hero-figure {
     overflow: hidden;
     border-radius: var(--radius);
-    background: var(--line-light);
+    /* No plate behind the photo: a file that has not arrived yet stays
+       invisible instead of showing as a pale box. */
+    background: transparent;
 }
 
 .hero-figure img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform var(--dur-3) var(--ease-out);
+    transition: transform var(--dur-3) var(--ease-out), opacity 260ms var(--ease-out);
 }
 
 .hero-figure--left {
@@ -307,11 +309,38 @@ ul {
     aspect-ratio: 3 / 4;
 }
 
-/* The hero composes rather than appearing: words first, then the pictures. */
-.hero-figure--left,
-.hero-media,
+/* The frame wipes open from the top down while the photo eases back from a
+   slight zoom and fades up. The closed frame and the clear photo are plain
+   styles, painted before anything else, so a full picture never shows for a
+   moment first. The end-of-body script opens the frames after the first frame,
+   so the wipe plays where people can see it. Without it the photos just show. */
+.js .hero-figure {
+    clip-path: inset(0 0 100% 0 round var(--radius));
+    /* Its own layer keeps the very first wipe frame clipped too. */
+    will-change: clip-path;
+}
+
+.js .hero-figure img {
+    opacity: 0;
+}
+
+.js.hero-in .hero-figure {
+    clip-path: inset(0 0 0 0 round var(--radius));
+    transition: clip-path 880ms var(--ease-out);
+}
+
+.js.hero-in .hero-figure img {
+    opacity: 1;
+    animation: photo-settle 900ms var(--ease-out) backwards;
+}
+
+.hero-tags {
+    animation: rise 560ms var(--ease-out) 180ms both;
+}
+
 .hero-profile {
-    animation: rise 320ms var(--ease-out) 60ms both;
+    animation: rise 560ms var(--ease-out) 320ms both;
+    --rise-y: 14px;
 }
 
 .hero-profile {
@@ -327,6 +356,7 @@ ul {
     height: 3.25rem;
     border-radius: 50%;
     object-fit: cover;
+    transition: opacity 260ms var(--ease-out);
 }
 
 .hero-statement {
@@ -860,20 +890,41 @@ ul {
 }
 
 .hero-main > * {
-    animation: rise 320ms var(--ease-out) both;
+    animation: rise 560ms var(--ease-out) both;
 }
 
-.hero-main > :nth-child(2) {
-    animation-delay: 60ms;
+.hero-main > .eyebrow {
+    --rise-y: 8px;
+    animation-duration: 480ms;
 }
 
-/* The title is the lead, so it carries more travel than the lines around it. */
+/* The headline is the lead, so it hands its entrance to the lines inside. */
 .hero-main > .hero-title {
-    --rise-y: 18px;
+    animation: none;
 }
 
-.hero-main > :nth-child(3) {
-    animation-delay: 120ms;
+.hero-main > .scroll-cue {
+    --rise-y: 10px;
+    animation-duration: 480ms;
+    animation-delay: 420ms;
+}
+
+/* One wave of three lines, each arriving a beat after the one above. */
+.hero-line {
+    --rise-y: 26px;
+    animation: rise 700ms var(--ease-out) both;
+}
+
+.hero-line:nth-child(1) {
+    animation-delay: 90ms;
+}
+
+.hero-line:nth-child(2) {
+    animation-delay: 170ms;
+}
+
+.hero-line:nth-child(3) {
+    animation-delay: 250ms;
 }
 
 @keyframes rise {
@@ -887,6 +938,15 @@ ul {
         transform: none;
     }
 }
+
+/* The photo starts a touch large and eases back as the curtain clears it. */
+@keyframes photo-settle {
+    from {
+        transform: scale(1.12);
+    }
+}
+
+
 
 /* ---------------- Responsive ---------------- */
 @media (max-width: 1100px) {
@@ -1117,10 +1177,28 @@ ul {
     }
 
     .hero-main > *,
-    .hero-figure--left,
-    .hero-media,
+    .hero-line,
+    .hero-tags,
     .hero-profile {
         animation: none;
+    }
+
+    /* No wipe and no zoom: the frame fades up, so the photo still arrives
+       gently instead of popping in. */
+    .js .hero-figure {
+        clip-path: none;
+        opacity: 0;
+    }
+
+    .js.hero-in .hero-figure {
+        opacity: 1;
+        transition: opacity 240ms linear;
+    }
+
+    .js .hero-figure img,
+    .js.hero-in .hero-figure img {
+        animation: none;
+        opacity: 1;
     }
 
     .badge img,

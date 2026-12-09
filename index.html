@@ -11,6 +11,10 @@
     <link rel="icon" href="Favicon/favicon-32x32.png" sizes="32x32" type="image/png">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet" />
     <link rel="stylesheet" href="style.css">
+    <!-- The hero pictures are the first thing people judge, so fetch them at once. -->
+    <link rel="preload" as="image" href="Assets/i1.jpg" fetchpriority="high">
+    <link rel="preload" as="image" href="Assets/i2.jpg" fetchpriority="high">
+    <link rel="preload" as="image" href="Assets/profile_portrait.jpg" fetchpriority="high">
     <title>EcoBrands</title>
     <script>
         // Reveal targets hide before the first paint, so a slow script never
@@ -58,7 +62,7 @@
         <section class="hero" id="home">
             <div class="hero-shell">
                 <figure class="hero-figure hero-figure--left">
-                    <img src="Assets/i1.jpg" alt="" loading="lazy" decoding="async">
+                    <img src="Assets/i1.jpg" alt="" fetchpriority="high" decoding="async">
                 </figure>
 
                 <div class="hero-main">
@@ -67,7 +71,7 @@
                         <span class="hero-line">Discover Eco-friendly</span>
                         <span class="hero-line">
                             Brand
-                            <span class="badge"><img src="Assets/rotate.png" alt="" loading="lazy" decoding="async"></span>
+                            <span class="badge"><img src="Assets/rotate.png" alt="" decoding="async"></span>
                             with Our
                         </span>
                         <span class="hero-line"><span class="chip">Creative</span> Magic</span>
@@ -84,12 +88,12 @@
                         <li class="tag">Crafted By Chirag</li>
                     </ul>
                     <figure class="hero-figure hero-figure--right">
-                        <img src="Assets/i2.jpg" alt="" loading="lazy" decoding="async">
+                        <img src="Assets/i2.jpg" alt="" fetchpriority="high" decoding="async">
                     </figure>
                 </div>
 
                 <div class="hero-profile">
-                    <img class="avatar" src="Assets/profile_portrait.jpg" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+                    <img class="avatar" src="Assets/profile_portrait.jpg" alt="" width="1024" height="1024" fetchpriority="high" decoding="async">
                     <p class="hero-statement">We believe that every small step towards sustainability can collectively
                         create a greener and cleaner world for future generations.</p>
                 </div>
@@ -188,19 +192,19 @@
 
         <section class="about" id="about">
             <div class="shell about-grid">
-                <p class="about-lead">We create webpages by today's standards</p>
+                <p class="about-lead reveal reveal--lead">We create webpages by today's standards</p>
                 <div class="about-body">
-                    <p>Creating webpages by today's standards involves prioritizing responsiveness, accessibility, and
+                    <p class="reveal">Creating webpages by today's standards involves prioritizing responsiveness, accessibility, and
                         performance. This ensures optimal user experience across various devices and screen sizes.
                         Modern web development relies on technologies like HTML5, CSS3, and JavaScript frameworks.</p>
-                    <p>With responsive design techniques, content seamlessly adapts to different viewport sizes. By
+                    <p class="reveal">With responsive design techniques, content seamlessly adapts to different viewport sizes. By
                         employing these practices, developers craft engaging and user-friendly websites for today's
                         digital landscape.</p>
-                    <p>Utilizing a diverse range of technologies and frameworks, front-end development focuses on
+                    <p class="reveal">Utilizing a diverse range of technologies and frameworks, front-end development focuses on
                         crafting engaging user interfaces. Back-end technologies handle server-side logic and data
                         management, ensuring smooth functionality. By embracing these modern approaches, developers
                         create webpages that meet current standards.</p>
-                    <p class="about-more">Show More</p>
+                    <p class="about-more reveal">Show More</p>
                 </div>
             </div>
         </section>
@@ -208,25 +212,25 @@
 
     <footer class="footer" id="contact">
         <div class="shell footer-grid">
-            <p class="footer-brand">
+            <p class="footer-brand reveal reveal--lead">
                 <svg class="footer-mark" viewBox="-4 -12 264 256" aria-hidden="true" focusable="false"><path d="M33 3H252L205 50H63V92H120L167 139H85L63 117V181H252L205 228H33A28 28 0 0 1 5 200V31A28 28 0 0 1 33 3Z"></path></svg>
                 <span>EcoBrands</span>
             </p>
-            <ul class="footer-col">
+            <ul class="footer-col reveal">
                 <li>Weebly Themes</li>
                 <li>Presale FAQs</li>
                 <li>Submit a Ticket</li>
             </ul>
-            <ul class="footer-col">
+            <ul class="footer-col reveal">
                 <li>Services</li>
                 <li>Theme Tweak</li>
             </ul>
-            <ul class="footer-col">
+            <ul class="footer-col reveal">
                 <li>Showcase</li>
                 <li>Widgetkit</li>
                 <li>Support</li>
             </ul>
-            <ul class="footer-col">
+            <ul class="footer-col reveal">
                 <li>About Us</li>
                 <li>Contact Us</li>
                 <li>Affiliates</li>
@@ -234,7 +238,7 @@
             </ul>
         </div>
 
-        <div class="shell footer-socials">
+        <div class="shell footer-socials reveal">
             <span class="social" title="Facebook"><i class="ri-facebook-fill" aria-hidden="true"></i></span>
             <span class="social" title="Twitter"><i class="ri-twitter-fill" aria-hidden="true"></i></span>
             <span class="social" title="Google"><i class="ri-google-fill" aria-hidden="true"></i></span>
@@ -244,6 +248,15 @@
 
         <p class="shell footer-bottom">@Copyright. All rights reserved</p>
     </footer>
+
+    <!-- The hero frames stay closed until here, so the wipe starts from a
+         picture nobody has seen. Two frames later it plays where people can
+         see it, even when a slow font holds the first paint back. -->
+    <script>
+        requestAnimationFrame(() =>
+            requestAnimationFrame(() => document.documentElement.classList.add('hero-in')),
+        );
+    </script>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"
         integrity="sha512-16esztaSRplJROstbIIdwX3N97V1+pZvV33ABoG1H2OyTttBxEGkTsoIVsiP1iaTtM8b3+hu2kB6pQ4Clr5yug=="

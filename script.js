@@ -69,6 +69,8 @@ function initMotion() {
         initStripDrift();
         reveal('.services', '.services > .shell > .reveal');
         reveal('.service-list', '.service-list > .reveal');
+        reveal('.about', '.about-lead, .about-body > *');
+        reveal('.footer', '.footer-brand, .footer-col, .footer-socials');
     });
 }
 
