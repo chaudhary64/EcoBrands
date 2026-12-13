@@ -36,4 +36,6 @@ HTML, CSS and JavaScript.
 
 - Poppins and the icon set load from public CDNs, so the icons need a network connection.
 - GSAP and ScrollTrigger also load from a CDN. If they fail, the page still shows all content.
+- Lenis (1.3) eases the wheel scroll. It runs on the GSAP clock, so the reveals and the strip drift
+  move on the same frame. It is skipped when the visitor asks for reduced motion.
 - Hover states are gated behind a fine pointer, so they do not stick on touch screens.
